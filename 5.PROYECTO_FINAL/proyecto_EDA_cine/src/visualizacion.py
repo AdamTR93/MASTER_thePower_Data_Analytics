@@ -31,7 +31,9 @@ def guardar_figura(fig, nombre):
 
 def histograma_con_mediana(df, columna, titulo, etiqueta_x, nombre_archivo, bins=30, binwidth=None, 
                            escala_log=False, decimales=2, formato_mediana = None):
+    
     """Histograma de una variable numérica con una línea en su mediana."""
+    
     fig, ax = plt.subplots()
 
     sns.histplot(data=df, x=columna, bins=bins, binwidth=binwidth, log_scale=escala_log,
@@ -61,3 +63,18 @@ def formato_dinero(valor, posicion):
 def formato_roi(valor, posicion):
     """Formatea valores de ROI como '0,1x', '1x' o '10x'."""
     return f'{valor:g}x'.replace('.', ',')
+
+def barras_horizontales(serie, titulo, etiqueta_x, nombre_archivo):
+    """Gráfico de barras horizontales a partir de una Serie de conteos."""
+  
+    fig, ax = plt.subplots()
+
+    sns.barplot(x = serie.values, y= serie.index, color= AZUL_OSCURO, ax = ax)
+    ax.bar_label(ax.containers[0])
+
+    ax.set_title(titulo)
+    ax.set_xlabel(etiqueta_x)
+    ax.set_ylabel('')
+   
+    guardar_figura(fig,nombre_archivo)
+    return fig,ax
