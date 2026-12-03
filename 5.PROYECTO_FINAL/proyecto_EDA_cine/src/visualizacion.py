@@ -64,13 +64,14 @@ def formato_roi(valor, posicion):
     """Formatea valores de ROI como '0,1x', '1x' o '10x'."""
     return f'{valor:g}x'.replace('.', ',')
 
-def barras_horizontales(serie, titulo, etiqueta_x, nombre_archivo):
+def barras_horizontales(serie, titulo, etiqueta_x,nombre_archivo,formato_etiqueta = '%g'):
     """Gráfico de barras horizontales a partir de una Serie de conteos."""
   
     fig, ax = plt.subplots()
 
-    sns.barplot(x = serie.values, y= serie.index, color= AZUL_OSCURO, ax = ax)
-    ax.bar_label(ax.containers[0])
+    sns.barplot(x = serie.values, y= serie.index.astype(str), orient= 'h',color= AZUL_OSCURO, ax = ax)
+    ax.bar_label(ax.containers[0],padding=3, color=GRIS,fontsize=9,fmt=formato_etiqueta)
+    ax.margins(x=0.1)
 
     ax.set_title(titulo)
     ax.set_xlabel(etiqueta_x)
