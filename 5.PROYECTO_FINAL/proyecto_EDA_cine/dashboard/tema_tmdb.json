@@ -1,0 +1,28 @@
+{
+  "name": "TMDB Dark",
+  "dataColors": ["#2BD8AC", "#B4FBCC", "#01B4E4", "#8A9BB0", "#5E7A99", "#D6E2EE"],
+  "background": "#0C1622",
+  "foreground": "#FFFFFF",
+  "tableAccent": "#2BD8AC",
+  "textClasses": {
+    "callout": { "color": "#FFFFFF", "fontFace": "Segoe UI Semibold" },
+    "title": { "color": "#FFFFFF", "fontFace": "Segoe UI Semibold" },
+    "header": { "color": "#FFFFFF", "fontFace": "Segoe UI Semibold" },
+    "label": { "color": "#C9D3DF", "fontFace": "Segoe UI" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#032541" } }, "transparency": 0 }],
+        "border": [{ "show": false, "radius": 12 }],
+        "title": [{ "fontColor": { "solid": { "color": "#FFFFFF" } } }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#0C1622" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#0C1622" } } }]
+      }
+    }
+  }
+}
