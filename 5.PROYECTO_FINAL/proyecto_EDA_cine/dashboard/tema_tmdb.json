@@ -5,17 +5,22 @@
   "foreground": "#FFFFFF",
   "tableAccent": "#2BD8AC",
   "textClasses": {
-    "callout": { "color": "#FFFFFF", "fontFace": "Segoe UI Semibold" },
-    "title": { "color": "#FFFFFF", "fontFace": "Segoe UI Semibold" },
-    "header": { "color": "#FFFFFF", "fontFace": "Segoe UI Semibold" },
-    "label": { "color": "#C9D3DF", "fontFace": "Segoe UI" }
+    "callout": { "color": "#FFFFFF", "fontFace": "Segoe UI Semibold", "fontSize": 32 },
+    "title": { "color": "#FFFFFF", "fontFace": "Segoe UI Semibold", "fontSize": 14 },
+    "header": { "color": "#FFFFFF", "fontFace": "Segoe UI Semibold", "fontSize": 12 },
+    "label": { "color": "#C9D3DF", "fontFace": "Segoe UI", "fontSize": 11 }
   },
   "visualStyles": {
     "*": {
       "*": {
         "background": [{ "show": true, "color": { "solid": { "color": "#032541" } }, "transparency": 0 }],
         "border": [{ "show": false, "radius": 12 }],
-        "title": [{ "fontColor": { "solid": { "color": "#FFFFFF" } } }]
+        "title": [{ "fontColor": { "solid": { "color": "#FFFFFF" } }, "fontSize": 14 }],
+        "categoryAxis": [{ "labelColor": { "solid": { "color": "#C9D3DF" } }, "fontSize": 11, "showAxisTitle": false }],
+        "valueAxis": [{ "labelColor": { "solid": { "color": "#C9D3DF" } }, "fontSize": 11,
+                        "gridlineColor": { "solid": { "color": "#1B3A5C" } }, "showAxisTitle": false }],
+        "labels": [{ "color": { "solid": { "color": "#FFFFFF" } }, "fontSize": 11 }],
+        "legend": [{ "labelColor": { "solid": { "color": "#C9D3DF" } }, "fontSize": 11 }]
       }
     },
     "page": {
