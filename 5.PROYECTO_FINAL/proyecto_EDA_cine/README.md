@@ -1,0 +1,99 @@
+# 🎬 ¿Qué hace exitosa a una película?
+
+Análisis exploratorio y dashboard interactivo de **17.748 películas** de The Movie Database (TMDB), estrenadas entre 1911 y 2023, para entender qué factores se relacionan con el éxito de una película, tanto en valoración del público como en rendimiento en taquilla.
+
+Proyecto final del Máster en Data Analytics de The Power Business School.
+
+![Dashboard - Visión general](dashboard/capturas/vision_general.png)
+
+## Preguntas del análisis
+
+- ¿Una mayor inversión garantiza una mejor valoración del público?
+- ¿Qué géneros son más rentables? ¿Es el terror el género con mayor retorno?
+- ¿Influye el momento del año en la recaudación de una película?
+- ¿Cómo ha evolucionado la duración de las películas a lo largo de las décadas?
+- ¿Obtienen mejores resultados las películas de los grandes estudios de Hollywood?
+
+## Principales conclusiones
+
+- **La valoración y el éxito comercial siguen lógicas distintas.** El presupuesto apenas guarda relación con la nota del público (correlación de Spearman de -0,10), y los grandes estudios obtienen exactamente la misma nota mediana que el resto de producciones (6,54).
+- **Los grandes estudios son una apuesta más segura.** Su ROI mediano es de 2,45 frente a 1,73, y solo el 20,1% de sus películas no recupera su presupuesto en taquilla, frente al 35,6% del resto.
+- **El terror es el género más rentable**, con un ROI mediano de 2,93 frente a 1,97 del resto de géneros, alrededor de un 50% superior.
+- **El momento del estreno importa.** Junio, julio y diciembre concentran las mayores recaudaciones y rentabilidades, mientras que septiembre y octubre son los meses menos favorables.
+- **Las películas no se han vuelto más largas.** La duración se mantiene estable en torno a los 100 minutos desde la década de 1980.
+- **El éxito no está garantizado:** casi tres de cada diez películas no recuperan su presupuesto en taquilla.
+
+## Dataset
+
+[Full TMDB Movies Dataset 2024](https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies), publicado en Kaggle, con más de 1,5 millones de registros de TMDB.
+
+El análisis reveló que los votos y la popularidad se actualizaron por última vez en septiembre de 2023, por lo que el periodo analizado es 1911–2023, con 2023 incompleto.
+
+## Proceso
+
+**1. Limpieza de datos** (`notebooks/01_limpieza.ipynb`)
+
+Partiendo de 1.538.765 registros, se aplicó un proceso de limpieza en el que cada decisión se justificó con datos:
+
+| Paso | Películas |
+|---|---|
+| Dataset original | 1.538.765 |
+| Solo películas estrenadas | 1.477.088 |
+| Sin contenido para adultos | 1.326.180 |
+| Con fecha de estreno | 1.006.407 |
+| Fecha entre 1895 y la fecha de corte | 1.006.074 |
+| Mínimo de 100 votos | 18.181 |
+| Sin cortometrajes | 17.748 |
+
+Además, se detectaron y trataron valores nulos ocultos como ceros, presupuestos erróneos, duplicados y sesgos del dataset, y se crearon nuevas variables como el ROI, el género principal o la participación de un gran estudio.
+
+**2. Análisis exploratorio y estadístico** (`notebooks/02_eda.ipynb`)
+
+Análisis univariante, bivariante y temporal, y contraste de cinco hipótesis mediante pruebas no paramétricas (Spearman, Mann-Whitney y Kruskal-Wallis), teniendo en cuenta tanto la significación estadística como el tamaño del efecto.
+
+**3. Dashboard interactivo** (`dashboard/dashboard_cine.pbix`)
+
+Dashboard en Power BI de tres páginas, con un diseño inspirado en la web de TMDB y filtros por género, década, idioma y tipo de productora:
+
+| Visión general | Rentabilidad | Top películas |
+|---|---|---|
+| ![](dashboard/capturas/vision_general.png) | ![](dashboard/capturas/rentabilidad.png) | ![](dashboard/capturas/top_peliculas.png) |
+
+## Herramientas
+
+- **Python 3.11:** pandas, NumPy, Matplotlib, Seaborn y SciPy
+- **Power BI Desktop:** Power Query, DAX y formato condicional
+- **Visual Studio Code**, **Git** y **GitHub**
+
+## Estructura del repositorio
+
+```
+proyecto_EDA_cine/
+├── data/
+│   ├── raw/                  # Dataset original (no incluido por su tamaño)
+│   └── clean/                # Dataset limpio
+├── notebooks/
+│   ├── 01_limpieza.ipynb
+│   └── 02_eda.ipynb
+├── src/
+│   ├── config.py             # Rutas, colores y constantes
+│   ├── visualizacion.py      # Funciones de estilo y gráficos
+│   └── estadistica.py        # Funciones para los contrastes estadísticos
+├── reports/figures/          # Gráficos exportados
+├── dashboard/                # Dashboard de Power BI, tema y capturas
+├── requirements.txt
+└── README.md
+```
+
+## Cómo reproducir el análisis
+
+1. Clona el repositorio.
+2. Crea un entorno virtual e instala las dependencias: `pip install -r requirements.txt`.
+3. Descarga el dataset desde Kaggle y colócalo en `data/raw/`.
+4. Ejecuta los notebooks en orden: primero `01_limpieza.ipynb` y después `02_eda.ipynb`.
+
+## Autor
+
+**Adam** · [LinkedIn](https://www.linkedin.com/in/adamtomrom/) · [GitHub](https://github.com/AdamTR93)
+
+*Datos: The Movie Database (TMDB). Este proyecto no está respaldado ni certificado por TMDB.*
