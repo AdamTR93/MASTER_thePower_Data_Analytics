@@ -40,7 +40,7 @@ El análisis reveló que los votos y la popularidad se actualizaron por última 
    pip install -r requirements.txt
    ```
 2. **Análisis (`02_eda.ipynb`):** funciona directamente con el dataset limpio incluido en `data/clean/`.
-3. **Limpieza (`01_limpieza.ipynb`), opcional:** descarga [Full TMDB Movies Dataset 2024](https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies) desde Kaggle y guarda `TMDB_movie_dataset_v11.csv` en `data/raw/`. No se incluye en el repositorio por superar los 100 MB.
+3. **Limpieza (`01_limpieza.ipynb`), opcional:** descarga [Full TMDB Movies Dataset 2024](https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies) desde Kaggle, crea la carpeta `data/raw/` y guarda en ella `TMDB_movie_dataset_v11.csv`. No se incluye en el repositorio por superar los 100 MB. Si el dataset se ha actualizado en Kaggle, los resultados pueden variar ligeramente.
 4. **Dashboard:** abre `dashboard/dashboard_cine.pbix` con Power BI Desktop. Los datos van incluidos en el archivo.
 
 ## Proceso
