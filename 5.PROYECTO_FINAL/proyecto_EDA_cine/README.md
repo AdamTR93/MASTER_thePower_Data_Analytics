@@ -29,6 +29,20 @@ Proyecto final del Máster en Data Analytics de The Power Business School.
 
 El análisis reveló que los votos y la popularidad se actualizaron por última vez en septiembre de 2023, por lo que el periodo analizado es 1911–2023, con 2023 incompleto.
 
+## Cómo ejecutar el proyecto
+
+**Requisitos:** Python 3.11 o superior y Power BI Desktop (Windows) para el dashboard.
+
+1. Clona el repositorio y crea el entorno virtual:
+   ```
+   python -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+2. **Análisis (`02_eda.ipynb`):** funciona directamente con el dataset limpio incluido en `data/clean/`.
+3. **Limpieza (`01_limpieza.ipynb`), opcional:** descarga [Full TMDB Movies Dataset 2024](https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies) desde Kaggle y guarda `TMDB_movie_dataset_v11.csv` en `data/raw/`. No se incluye en el repositorio por superar los 100 MB.
+4. **Dashboard:** abre `dashboard/dashboard_cine.pbix` con Power BI Desktop. Los datos van incluidos en el archivo.
+
 ## Proceso
 
 **1. Limpieza de datos** (`notebooks/01_limpieza.ipynb`)
