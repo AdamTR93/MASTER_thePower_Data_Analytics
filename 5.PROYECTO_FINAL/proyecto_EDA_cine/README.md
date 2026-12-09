@@ -16,12 +16,14 @@ Proyecto final del Máster en Data Analytics de The Power Business School.
 
 ## Principales conclusiones
 
-- **La valoración y el éxito comercial siguen lógicas distintas.** El presupuesto apenas guarda relación con la nota del público (correlación de Spearman de -0,10), y los grandes estudios obtienen exactamente la misma nota mediana que el resto de producciones (6,54).
-- **Los grandes estudios son una apuesta más segura.** Su ROI mediano es de 2,45 frente a 1,73, y solo el 20,1% de sus películas no recupera su presupuesto en taquilla, frente al 35,6% del resto.
+- **La valoración y el éxito comercial siguen lógicas distintas.** El presupuesto apenas guarda relación con la nota del público (correlación de Spearman de -0,10), y los grandes estudios obtienen prácticamente la misma nota mediana que el resto de producciones (6,57 frente a 6,52).
+- **Los grandes estudios son una apuesta más segura.** Su ROI mediano es de 2,41 frente a 1,59, alrededor de un 50% más, y solo el 21,0% de sus películas no recupera su presupuesto en taquilla, frente al 38,1% del resto.
 - **El terror es el género más rentable**, con un ROI mediano de 2,93 frente a 1,97 del resto de géneros, alrededor de un 50% superior.
 - **El momento del estreno importa.** Junio, julio y diciembre concentran las mayores recaudaciones y rentabilidades, mientras que septiembre y octubre son los meses menos favorables.
 - **Las películas no se han vuelto más largas.** La duración se mantiene estable en torno a los 100 minutos desde la década de 1980.
 - **El éxito no está garantizado:** casi tres de cada diez películas no recuperan su presupuesto en taquilla.
+
+📄 El informe completo, con el proceso, los resultados y las conclusiones, está en [docs/informe_tmdb.pdf](docs/informe_tmdb.pdf).
 
 ## Dataset
 
@@ -59,7 +61,7 @@ Partiendo de 1.538.765 registros, se aplicó un proceso de limpieza en el que ca
 | Mínimo de 100 votos | 18.181 |
 | Sin cortometrajes | 17.748 |
 
-Además, se detectaron y trataron valores nulos ocultos como ceros, presupuestos erróneos, duplicados y sesgos del dataset, y se crearon nuevas variables como el ROI, el género principal o la participación de un gran estudio.
+Además, se detectaron y trataron valores nulos ocultos como ceros, presupuestos erróneos, duplicados y sesgos del dataset, y se crearon nuevas variables como el ROI, el género principal o la participación de un gran estudio. Para esta última se incluyeron también las filiales de cada estudio (como Marvel Studios, Lucasfilm o DreamWorks Animation), ya que TMDB registra el estudio que produce cada película y no su empresa matriz.
 
 **2. Análisis exploratorio y estadístico** (`notebooks/02_eda.ipynb`)
 
@@ -99,6 +101,7 @@ proyecto_EDA_cine/
 ├── reports/
 │   └── figures/                     # Gráficos exportados desde el notebook
 ├── src/
+│   ├── __init__.py                  # Convierte src en un paquete importable
 │   ├── config.py                    # Rutas, colores y constantes
 │   ├── estadistica.py               # Funciones de los tests estadísticos
 │   └── visualizacion.py             # Estilo y funciones de los gráficos
@@ -107,19 +110,8 @@ proyecto_EDA_cine/
 └── requirements.txt
 ```
 
-## Cómo reproducir el análisis
-
-1. Clona el repositorio.
-2. Crea un entorno virtual e instala las dependencias: `pip install -r requirements.txt`.
-3. Descarga el dataset desde Kaggle y colócalo en `data/raw/`.
-4. Ejecuta los notebooks en orden: primero `01_limpieza.ipynb` y después `02_eda.ipynb`.
-
-## Informe
-
-El informe completo, con el proceso, los resultados y las conclusiones, está en [docs/informe_tmdb.pdf](docs/informe_tmdb.pdf).
-
 ## Autor
 
-**Adam** · [LinkedIn](https://www.linkedin.com/in/adamtomrom/) · [GitHub](https://github.com/AdamTR93)
+**Adam Tomàs Romero** · [LinkedIn](https://www.linkedin.com/in/adamtomrom/) · [GitHub](https://github.com/AdamTR93)
 
 *Datos: The Movie Database (TMDB). Este proyecto no está respaldado ni certificado por TMDB.*
