@@ -69,20 +69,28 @@ Dashboard en Power BI de tres páginas, con un diseño inspirado en la web de TM
 
 ```
 proyecto_EDA_cine/
+├── dashboard/
+│   ├── capturas/                    # Capturas de las páginas del dashboard
+│   ├── dashboard_cine.pbix          # Dashboard de Power BI
+│   └── tema_tmdb.json               # Tema con los colores de TMDB
 ├── data/
-│   ├── raw/                  # Dataset original (no incluido por su tamaño)
-│   └── clean/                # Dataset limpio
+│   ├── clean/
+│   │   └── tmdb_movies_clean.csv    # Dataset limpio (17.748 películas)
+│   └── raw/                         # Dataset original (no incluido en el repo, >100 MB)
+├── docs/
+│   └── informe_tmdb.pdf             # Informe explicativo del análisis
 ├── notebooks/
-│   ├── 01_limpieza.ipynb
-│   └── 02_eda.ipynb
+│   ├── 01_limpieza.ipynb            # Transformación y limpieza
+│   └── 02_eda.ipynb                 # Análisis exploratorio y estadístico
+├── reports/
+│   └── figures/                     # Gráficos exportados desde el notebook
 ├── src/
-│   ├── config.py             # Rutas, colores y constantes
-│   ├── visualizacion.py      # Funciones de estilo y gráficos
-│   └── estadistica.py        # Funciones para los contrastes estadísticos
-├── reports/figures/          # Gráficos exportados
-├── dashboard/                # Dashboard de Power BI, tema y capturas
-├── requirements.txt
-└── README.md
+│   ├── config.py                    # Rutas, colores y constantes
+│   ├── estadistica.py               # Funciones de los tests estadísticos
+│   └── visualizacion.py             # Estilo y funciones de los gráficos
+├── .gitignore
+├── README.md
+└── requirements.txt
 ```
 
 ## Cómo reproducir el análisis
@@ -91,6 +99,10 @@ proyecto_EDA_cine/
 2. Crea un entorno virtual e instala las dependencias: `pip install -r requirements.txt`.
 3. Descarga el dataset desde Kaggle y colócalo en `data/raw/`.
 4. Ejecuta los notebooks en orden: primero `01_limpieza.ipynb` y después `02_eda.ipynb`.
+
+## Informe
+
+El informe completo, con el proceso, los resultados y las conclusiones, está en [docs/informe_tmdb.pdf](docs/informe_tmdb.pdf).
 
 ## Autor
 
